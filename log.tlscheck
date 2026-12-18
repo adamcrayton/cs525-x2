@@ -1,0 +1,13 @@
+Test/fix log
+
+Test: ./tlscheck -4 expired.badssl.com
+Observed: the remaining lifetime was correctly negative, but the reason said
+"expired -4266 days ago".
+Fix: reverse the ASN1_TIME_diff argument order for the elapsed-time reason.
+Retest: reports "expired 4266 days ago"; dates fails, name/links/root still
+run, OpenSSL reports "certificate has expired", result is FAIL, exit status 2.
+
+Build environment: OpenSSL runtime libraries were installed but the development
+headers and linker symlinks were absent. Build verification used extracted
+libssl-dev headers and the installed versioned OpenSSL shared libraries; no
+repository dependency files were added.
